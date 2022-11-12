@@ -28,6 +28,7 @@ For Tefnut to work there are essential 3 main component required
 1. Access to indoor humidity
 
 We need to configure the 3, all of the configuration gets added in the [Config File](#Config-File)
+
 To create the config file make a copy of the template 
 ```bash
 cp _template.settings.toml settings.toml
@@ -52,7 +53,7 @@ lon = "-73.56" # Montreal Longitude
 ## 3 Ecobee
 
 To measure internal humidity we use Ecobee smart thermostat. 
-For this you will need to get to perform 2 item 
+For this you will need to get to perform 2 task 
 
 ### 1) Get an APIKEY. 
 * Logging to your account on [Ecobee Website](https://www.ecobee.com/en-us/)
@@ -122,6 +123,8 @@ python3 tefnut.py
 2022-11-11 20:03:09,383 -    control - DEBUG - humidity: 51
 2022-11-11 20:03:09,390 -    control -  INFO - Capturing temp
 ```
+
+This will create a `pyecobee_db` file to store Ecobee credentials. Do not modify this file
 
 ***
 
