@@ -123,6 +123,9 @@ python3 tefnut.py
 2022-11-11 20:03:09,390 -    control -  INFO - Capturing temp
 ```
 
+***
+
+
 # Optional Configurations
 
 Tefnut is designed to instrument and be monitorable remotely. Using Loki (For logs) and InfluxDB (For data points) allow us to configure Grafana to monitor. An example Dashboard is **available here**.
@@ -169,5 +172,30 @@ if you do not want any, you can delete all of this section or set it to false
 enable = false
 ```
 
-# Config File
 
+***
+
+
+# Config File
+`settings.toml` need to be in the root of the application
+
+|Name|Example|Possible Value|Description|
+|---|---|---|---|
+|GENERAL|   |   |   |
+|loglevel|"DEBUG"|("INFO", "DEBUG", "WARNING", "ERROR")|Log level to be shown, Normal python levels|
+|LOKI|   |   |   |
+|enable|false|true\false|Enable or Disable Loki logging server|
+|name|"tefnut-dev"|String|Name to use for the logger|
+|url|"http://127.0.0.1:3100/loki/api/v1/push"|String|URL of server|
+|WEATHER|   |   |   |
+|api_key|"dshASdase3rf4E33dwq2qdw"|String|[Open Weather API Key](#Weather-API)|
+|lat|   |   |   |
+|lon|   |   |   |
+|   |   |   |   |
+|   |   |   |   |
+|   |   |   |   |
+|   |   |   |   |
+|   |   |   |   |
+
+
+v
