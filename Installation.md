@@ -39,8 +39,6 @@ Information for RaspberryPi can be found HERE,
 
   
 ## 2 Weather API
-  
-<img src='https://openweathermap.org/themes/openweathermap/assets/img/logo_white_cropped.png' width='200'>
 
 In order to do proper Humidity calculation, we need to know the outside temperature. To do so we use [OpenWeather API](https://openweathermap.org/api). Simply [register](https://home.openweathermap.org/users/sign_up) for the **FREE** access to weather data. You will need to add your API key in the configuration file. You also need to get your latitude and longitude value to get the appropriate weather information.
 
@@ -52,7 +50,6 @@ lon = "-73.56" # Montreal Longitude
 ```
 
 ## 3 Ecobee
-![image](https://user-images.githubusercontent.com/2634090/201447688-8814a33e-4026-4df6-a0fb-dca7b9cf50f1.png)
 
 To measure internal humidity we use Ecobee smart thermostat. 
 For this you will need to get to perform 2 item 
@@ -128,11 +125,11 @@ python3 tefnut.py
 
 # Optional Configurations
 
+Tefnut is designed to instrument and be monitorable remotely. Using Loki (For logs) and InfluxDB (For data points) allow us to configure Grafana to monitor. An example Dashboard is **available here**.
+
 ## Remote Logging 
 
 Tefnut is configure to be able to work with a remote logging server (given that this is running on a Raspberry pi behind my furnace and I do not enjoy going there physically.) 
-
-![Loki](https://grafana.com/static/img/logos/logo-loki.svg)
 
 I you want remote logging, you need a [Loki server](https://grafana.com/oss/loki/). 
 
@@ -153,6 +150,24 @@ enable = false
 ```
 
 ## Influx DB
+
+Tefnut has the ability to instrument all the metric and logic using InfluxDB. Configure to add your server details:
+
+```toml
+[INFLUX]
+enable = true
+url = "http://127.0.0.1:8086"
+org = "tefnut"
+token = "your_user_tocken"
+bucket = "tefnut"
+```
+
+if you do not want any, you can delete all of this section or set it to false
+
+```toml
+[INFLUX]
+enable = false
+```
 
 # Config File
 
