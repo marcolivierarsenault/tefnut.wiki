@@ -27,12 +27,18 @@ For Tefnut to work there are essential 3 main component required
 1. Access to outdoor temperature 
 1. Access to indoor humidity
 
-## RaspberryPi configuration 
+We need to configure the 3, all of the configuration gets added in the [Config File](#Config-File)
+To create the config file make a copy of the template 
+```bash
+cp _template.settings.toml settings.toml
+```
+
+## 1 RaspberryPi configuration 
 
 Information for RaspberryPi can be found HERE, 
 
   
-## Weather API
+## 2 Weather API
   
 <img src='https://openweathermap.org/themes/openweathermap/assets/img/logo_white_cropped.png' width='200'>
 
@@ -45,9 +51,80 @@ lat = "45.50" # Montreal Latitude
 lon = "-73.56" # Montreal Longitude
 ```
 
-## Ecobee
+## 3 Ecobee
 ![image](https://user-images.githubusercontent.com/2634090/201447688-8814a33e-4026-4df6-a0fb-dca7b9cf50f1.png)
 
+To measure internal humidity we use Ecobee smart thermostat. 
+For this you will need to get to perform 2 item 
+
+### 1) Get an APIKEY. 
+* Logging to your account on [Ecobee Website](https://www.ecobee.com/en-us/)
+* Open Developper section
+
+<img src='https://user-images.githubusercontent.com/2634090/201448184-0882c9e3-966e-4851-a7ec-577ecd3a8d06.png' width='400'>
+
+* Create a new app
+  * Select a Name: e.g. `Tefnut`
+  * Enter descriptions: e.g. `Humidity monitoring system`
+  * Authorization Method, select **ecobee PIN**
+  * Click create
+* You now have access to the APIKey, you will need it for the config file
+
+<img src='https://user-images.githubusercontent.com/2634090/201448409-4fbad94c-6737-4e79-8144-7694bde0d2b4.png' width='800'>
+
+Open the config file and add your API Key
+
+```toml
+[ECOBEE]
+apikey = "alsjdkasjdaskdjakdndadASKDJIADasdjasde"
+```
+
+### 2) Configure Ecobee PIN
+
+The first time you will run the application, IT WILL CRASH, and it is 100% normal.  This allows us to grab the Ecobee PIN so you can configure it in your account. 
+
+Run the app
+```bash
+python3 tefnut.py
+
+tefnut git:(main) python3 tefnut.py
+2022-11-11 19:57:51,653 -    logging -  INFO - Enabling Loki
+2022-11-11 19:57:51,653 -    logging -  INFO - Loki configured
+2022-11-11 19:57:52,287 -     ecobee - WARNING - Please go congigure your PIN if not done: JHSN-NKTQ
+2022-11-11 19:57:52,873 -    control - ERROR - Failed to load Ecobee, Please validate PIN JHSN-NKTQ
+2022-11-11 19:57:52,883 -    control - CRITICAL - control main loop exception
+Traceback (most recent call last):
+  File "/Users/marcolivier/src/github/tefnut/tefnut/control/control.py", line 81, in control_loop
+    current_values['humidity'] = ecobee.get_humidity()
+UnboundLocalError: local variable 'ecobee' referenced before assignment
+2022-11-11 19:57:52,893 -    control -  INFO - control main loop finish
+```
+This give us our Ecobee PIN, in this case **JHSN-NKTQ** 
+Now go back on Ecobee website, Open the `My App` section
+
+![image](https://user-images.githubusercontent.com/2634090/201449076-b22e23c1-6199-445c-8247-da47be8decde.png)
+
+* Click add aplication
+* Add the PIN you got from the log
+* click next and follow the steps
+
+Now if we run Tefnut, it successfuly connect to Ecobee
+
+```bash
+python3 tefnut.py
+
+➜  tefnut git:(main) ✗ python3 tefnut.py
+2022-11-11 20:03:08,984 -    logging - DEBUG - setting logger
+2022-11-11 20:03:08,984 -    logging -  INFO - Enabling Loki
+2022-11-11 20:03:08,985 -    logging -  INFO - Loki configured
+2022-11-11 20:03:09,013 -    logging - DEBUG - Logging configured
+2022-11-11 20:03:09,020 -     tefnut - DEBUG - Starting control loop
+2022-11-11 20:03:09,027 -    control - DEBUG - starting ecobee device
+2022-11-11 20:03:09,039 -    control - DEBUG - Ecobee device started
+2022-11-11 20:03:09,048 -    control - DEBUG - starting a control loop
+2022-11-11 20:03:09,383 -    control - DEBUG - humidity: 51
+2022-11-11 20:03:09,390 -    control -  INFO - Capturing temp
+```
 
 # Optional Configurations
 
