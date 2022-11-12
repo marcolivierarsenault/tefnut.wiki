@@ -188,14 +188,17 @@ enable = false
 |name|"tefnut-dev"|String|Name to use for the logger|
 |url|"http://127.0.0.1:3100/loki/api/v1/push"|String|URL of server|
 |WEATHER|   |   |   |
-|api_key|"dshASdase3rf4E33dwq2qdw"|String|[Open Weather API Key](#Weather-API)|
-|lat|   |   |   |
-|lon|   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
+|api_key|"dshASdase3rf4E33dwq2qdw"|String|[Open Weather API Key](#2-Weather-API)|
+|lat|"45.54969"|String|Latitude of your home|
+|lon|"-73.19395"|String|Longitude of your home|
+|INFLUX|   |   |   |
+|enable|false|true\false|Enable or Disable Influx data collection|
+|url|"http://127.0.0.1:8086"|String|URL of server|
+|org|"tefnut"|String|name of org on InfluxDB server|
+|token|"asdDsad34reEddasDaa2eddewdWED32"|String|Api key with write access to the InfluxDB bucket|
+|bucket|"tefnut"|String|name of bucket on InfluxDB server|
+|ECOBEE|   |   |   |
+|apikey|"asdDsad34reEddasDaa2eddewdWED32"|String|[Ecobee Api key](#3-Ecobee)|
 
 
 v
