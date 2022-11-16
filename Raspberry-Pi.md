@@ -1,0 +1,85 @@
+# Physical connection
+
+To control the Humidificator, we do need a physical device. 
+My Humidificator (Like most) require a dry connection between the Ground and signal wire, when those 2 are connected the unit start, when they are disconnected the unit stop. 
+
+As an example, this is my device. Connection can be achieved with a simple wire connector. 
+![184F5014-4450-40C9-8F56-8539DE6B9618_1_105_c](https://user-images.githubusercontent.com/2634090/202077998-ab624f7f-5622-45e7-b0ba-e16a1b6288db.jpeg)
+
+I will replace the Wire connector by a Raspberry pi + Relay hat that will manage the connection automatically. 
+To do this I will use:
+* Rapsberry pi 2B 
+* [Relay Hat](https://www.pishop.ca/product/rpi-relay-board/)
+
+Then I will connect the 2 wires (ground and signal) on one of the 3 Relay (I picked the 1st one) on the normally open circuit. _This imply, that when the pi is off, or that Tefnut is not running, the Relay will be open, in other words, the Humidificator will **NOT** work) 
+
+This is what it will look like 
+
+![image](https://user-images.githubusercontent.com/2634090/202078570-d3825b1a-34d1-4726-9a1f-0e59317fa2fe.png)
+
+
+# Software configuration
+
+* Install Raspberry pi OS
+* Install required software
+```bash
+# update pi
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install pip3 git python3 
+
+# get the code
+git clone git@github.com:marcolivierarsenault/tefnut.git
+
+cd tefnut
+
+# install dependencies
+pip3 install -r requirements.txt
+
+# copy configs 
+cp _template.settings.toml settings.toml
+```
+Configure config file [Configuration](https://github.com/marcolivierarsenault/tefnut/wiki/Installation#config-file)
+
+```bash
+# run program 
+python3 tefnut.py
+
+# run the script even if logout of ssh
+nohup python tefnut.py &
+```
+
+## Run as a Service
+
+Optionally you can turn the python script in a Linux service. 
+To do this: 
+1. Create service file `sudo vi /lib/systemd/system/tefnut.service`
+```
+[Unit]
+Description=Tefnut
+After=multi-user.target
+
+[Service]
+WorkingDirectory=/home/pi/tefnut
+ExecStart=/usr/bin/python3 /home/pi/tefnut/tefnut.py
+User=pi
+
+Restart=always
+RestartSec=300
+
+[Install]
+WantedBy=multi-user.target
+```
+2. Configure the service
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable tefnut.service
+sudo init 6  # Reboot
+```
+
+3. After reboot, verify it is working: 
+
+```bash
+journalctl -u tefnut.service
+sudo systemctl status tefnut.service
+```
