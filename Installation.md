@@ -186,20 +186,30 @@ enable = false
 |---|---|---|---|
 |GENERAL|   |   |   |
 |loglevel|"DEBUG"|("INFO", "DEBUG", "WARNING", "ERROR")|Log level to be shown, Normal python levels|
+|mode|"AUTO"|("AUTO", "MANUAL", "OFF")|Operating mode, more details|
+|manual_target|40|Int|Desired Humidity Level in Manual Mode|
+|emergency_target|30|Int|Desired Humidity Level in Auto Mode if we loose Temperature services|
+|deadband|2|Int|+- 2% of humidity on the Desired Humidity Level|
+|humidificator|"stub"|("stub", "pi")|Pi for the raspberry pi implementation, Stub for testing|
+|rpi_pi|26|Int|BCM Pin value|
+|  |   |   |   |
 |LOKI|   |   |   |
 |enable|false|true\false|Enable or Disable Loki logging server|
 |name|"tefnut-dev"|String|Name to use for the logger|
 |url|"http://127.0.0.1:3100/loki/api/v1/push"|String|URL of server|
+|  |   |   |   |
 |WEATHER|   |   |   |
 |api_key|"dshASdase3rf4E33dwq2qdw"|String|[Open Weather API Key](#2-Weather-API)|
 |lat|"45.54969"|String|Latitude of your home|
 |lon|"-73.19395"|String|Longitude of your home|
+|  |   |   |   |
 |INFLUX|   |   |   |
 |enable|false|true\false|Enable or Disable Influx data collection|
 |url|"http://127.0.0.1:8086"|String|URL of server|
 |org|"tefnut"|String|name of org on InfluxDB server|
 |token|"asdDsad34reEddasDaa2eddewdWED32"|String|Api key with write access to the InfluxDB bucket|
 |bucket|"tefnut"|String|name of bucket on InfluxDB server|
+|  |   |   |   |
 |ECOBEE|   |   |   |
 |apikey|"asdDsad34reEddasDaa2eddewdWED32"|String|[Ecobee Api key](#3-Ecobee)|
 
