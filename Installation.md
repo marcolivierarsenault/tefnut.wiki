@@ -36,7 +36,7 @@ cp _template.settings.toml settings.toml
 
 ## 1 RaspberryPi configuration 
 
-Information for RaspberryPi can be found HERE, 
+Information for RaspberryPi can be found [HERE](https://github.com/marcolivierarsenault/tefnut/wiki/Raspberry-Pi), 
 
   
 ## 2 Weather API
