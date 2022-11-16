@@ -1,6 +1,6 @@
 # Usage (Without Web UI)
 
-Tefnut is 100% usable without WebUI. In theory it is 100% self sufficient. That being said if you want to monitor usage of it, you can use the WebUI (not yet available) or the Grafana dashboard.
+Tefnut is 100% usable without WebUI. In theory it is 100% self sufficient. That being said if you want to monitor usage of it, you can use the WebUI (not yet available) or the [Grafana Dashboard](https://github.com/marcolivierarsenault/tefnut/wiki/Grafana)
 
 ## Operation
 
