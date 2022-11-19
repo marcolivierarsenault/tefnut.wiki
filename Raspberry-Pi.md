@@ -1,7 +1,7 @@
 # Physical connection
 
 To control the Humidificator, we do need a physical device. 
-My Humidificator (Like most) require a dry connection between the Ground and signal wire, when those 2 are connected the unit start, when they are disconnected the unit stop. 
+[My Humidificator](http://www.thermolec.com/en/productview.aspx?type=product&id=68) (Like most) require a dry connection between the Ground and signal wire, when those 2 are connected the unit start, when they are disconnected the unit stop. 
 
 As an example, this is my device. Connection can be achieved with a simple wire connector. 
 ![184F5014-4450-40C9-8F56-8539DE6B9618_1_105_c](https://user-images.githubusercontent.com/2634090/202077998-ab624f7f-5622-45e7-b0ba-e16a1b6288db.jpeg)
@@ -16,6 +16,8 @@ Then I will connect the 2 wires (ground and signal) on one of the 3 Relay (I pic
 This is what it will look like 
 
 ![image](https://user-images.githubusercontent.com/2634090/202078570-d3825b1a-34d1-4726-9a1f-0e59317fa2fe.png)
+![image2](https://user-images.githubusercontent.com/2634090/202875708-b452aa25-4502-4cfa-96a4-0e192c40c3f0.jpeg)
+
 
 
 # Software configuration
@@ -63,6 +65,7 @@ After=multi-user.target
 WorkingDirectory=/home/pi/tefnut
 ExecStart=/usr/bin/python3 /home/pi/tefnut/tefnut.py
 User=pi
+KillSignal=SIGINT
 
 Restart=always
 RestartSec=300
