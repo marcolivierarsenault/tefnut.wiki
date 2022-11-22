@@ -1,7 +1,7 @@
 # Physical connection
 
-To control the Humidificator, we do need a physical device. 
-[My Humidificator](http://www.thermolec.com/en/productview.aspx?type=product&id=68) (Like most) require a dry connection between the Ground and signal wire, when those 2 are connected the unit start, when they are disconnected the unit stop. 
+To control the Humidifier, we do need a physical device. 
+[My Humidifier](http://www.thermolec.com/en/productview.aspx?type=product&id=68) (Like most) require a dry connection between the Ground and signal wire, when those 2 are connected the unit start, when they are disconnected the unit stop. 
 
 As an example, this is my device. Connection can be achieved with a simple wire connector. 
 ![184F5014-4450-40C9-8F56-8539DE6B9618_1_105_c](https://user-images.githubusercontent.com/2634090/202077998-ab624f7f-5622-45e7-b0ba-e16a1b6288db.jpeg)
@@ -11,7 +11,7 @@ To do this I will use:
 * Rapsberry pi 2B 
 * [Relay Hat](https://www.pishop.ca/product/rpi-relay-board/)
 
-Then I will connect the 2 wires (ground and signal) on one of the 3 Relay (I picked the 1st one) on the normally open circuit. _This imply, that when the pi is off, or that Tefnut is not running, the Relay will be open, in other words, the Humidificator will **NOT** work) 
+Then I will connect the 2 wires (ground and signal) on one of the 3 Relay (I picked the 1st one) on the normally open circuit. _This imply, that when the pi is off, or that Tefnut is not running, the Relay will be open, in other words, the Humidifier will **NOT** work) 
 
 This is what it will look like 
 
