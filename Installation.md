@@ -212,6 +212,8 @@ enable = false
 |  |   |   |   |
 |ECOBEE|   |   |   |
 |apikey|"asdDsad34reEddasDaa2eddewdWED32"|String|[Ecobee Api key](#3-Ecobee)|
+|  |   |   |   |
+|WEBUI|   |   |   |
+|username|"admin"|String|username for web admin|
+|password|"password"|String|password for web admin|
 
-
-v
