@@ -34,3 +34,6 @@ BCM pin of the RPi to configure and use for the Humidifier.
 
 ### Delays
 Tefnut run on a 1 min loop (every min the control loop runs, to validate state of the Humidification, take any action and refresh data point). For performance reason, Ecobee humidity is only refreshed every 10 min and Temperature information every 15 minutes. 
+
+# Usage (With Web UI)
+![image](https://user-images.githubusercontent.com/2634090/203464872-459709ca-7ba9-45de-9bd6-556b88175183.png)
