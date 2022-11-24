@@ -36,4 +36,15 @@ BCM pin of the RPi to configure and use for the Humidifier.
 Tefnut run on a 1 min loop (every min the control loop runs, to validate state of the Humidification, take any action and refresh data point). For performance reason, Ecobee humidity is only refreshed every 10 min and Temperature information every 15 minutes. 
 
 # Usage (With Web UI)
+
+The webpage is available on **port 5000**. So you can access it using `http://IP.OF.YOUR.PI:5000`
+
+There is a webpage available to control Tefnut. 
+It allows you to set Tefnut as:
+* **Automatic**: Use outdoor temperature to set the desire humidity
+* **Manual**: Use a fix target humidity level 
+* **Off**: Humidifier, don't start
+
+And set a desire Humidity Level, for Manual mode only, (Value between 10 and 50)
+
 ![image](https://user-images.githubusercontent.com/2634090/203464872-459709ca-7ba9-45de-9bd6-556b88175183.png)
