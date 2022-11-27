@@ -131,7 +131,7 @@ This will create a `pyecobee_db` file to store Ecobee credentials. Do not modify
 
 # Optional Configurations
 
-Tefnut is designed to instrument and be monitorable remotely. Using Loki (For logs) and InfluxDB (For data points) allow us to configure Grafana to monitor. An example Dashboard is **available here**.
+Tefnut is designed to instrument and be monitorable remotely. Using Loki (For logs) and InfluxDB (For data points) allow us to configure Grafana to monitor. An example Dashboard is [available here](https://github.com/marcolivierarsenault/tefnut/wiki/Grafana).
 
 ## Remote Logging 
 
