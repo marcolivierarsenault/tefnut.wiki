@@ -55,7 +55,17 @@ lon = "-73.56" # Montreal Longitude
 To measure internal humidity we use Ecobee smart thermostat. 
 For this you will need to get to perform 2 task 
 
-### 1) Get an APIKEY. 
+### 1) Become a dev (if you never done it) 
+
+You will need to obtain an API key from ecobee’s [developer site](https://www.ecobee.com/developers/) to use this integration. To get the key, your thermostat must be registered on ecobee’s website (which you likely would have already done while installing your thermostat). Once you have done that, perform the following steps.
+
+1. Click on the Become a developer link on the [developer site](https://www.ecobee.com/home/developer/loginDeveloper.jsp).
+1. Log in with your ecobee credentials. (Make sure multifactor authentication is disabled to meet the developer login form’s limits. If you’ve already enabled MFA, the web portal doesn’t support disabling it. The iOS and Android apps do under Account > Account Security. You can re-enable MFA after becoming a developer.)
+1. Accept the SDK agreement.
+1. Fill in the fields.
+1. Click save.
+
+### 2) Get an APIKEY. 
 * Logging to your account on [Ecobee Website](https://www.ecobee.com/en-us/)
 * Open Developper section
 
@@ -77,7 +87,7 @@ Open the config file and add your API Key
 apikey = "alsjdkasjdaskdjakdndadASKDJIADasdjasde"
 ```
 
-### 2) Configure Ecobee PIN
+### 3) Configure Ecobee PIN
 
 The first time you will run the application, IT WILL CRASH, and it is 100% normal.  This allows us to grab the Ecobee PIN so you can configure it in your account. 
 
