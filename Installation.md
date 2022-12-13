@@ -199,6 +199,7 @@ enable = false
 |mode|"AUTO"|("AUTO", "MANUAL", "OFF")|Operating mode, more details|
 |manual_target|40|Int|Desired Humidity Level in Manual Mode|
 |emergency_target|30|Int|Desired Humidity Level in Auto Mode if we loose Temperature services|
+|auto_delta|-2|Int|How much lower or higher we want the humidity to be in Automatic mode|
 |deadband|2|Int|+- 2% of humidity on the Desired Humidity Level|
 |humidifier|"pi"|("stub", "pi")|Pi for the raspberry pi implementation, Stub for testing|
 |rpi_pi|26|Int|BCM Pin value|
