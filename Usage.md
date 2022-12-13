@@ -32,6 +32,9 @@ Set `stub` for testing or cloud usage and `pi` to use with the Raspberry pi impl
 ### rpi_pi
 BCM pin of the RPi to configure and use for the Humidifier. 
 
+### auto_delta
+When in Automatic mode, we follow the table (temperature -> humidity) to decide what is the target humidity level. `Auto_delta` does modify the output of this funtion. e.g. If it is 0degree celsius outside, the auto algorithm will return 40% as a target humidity. If we have a delta of -3, the target humidity level will be 37%.
+
 ### Delays
 Tefnut run on a 1 min loop (every min the control loop runs, to validate state of the Humidification, take any action and refresh data point). For performance reason, Ecobee humidity is only refreshed every 10 min and Temperature information every 15 minutes. 
 
