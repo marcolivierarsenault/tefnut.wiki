@@ -86,3 +86,9 @@ sudo init 6  # Reboot
 journalctl -u tefnut.service
 sudo systemctl status tefnut.service
 ```
+
+### Use on port 80
+Port 80 is blocked by the os, and tefnut uses port 5000. If you want to forward the traffic from port 80 you can set an internal rule in the pi:
+```bash
+sudo iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 5000
+```
