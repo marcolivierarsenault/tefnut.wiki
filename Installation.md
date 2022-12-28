@@ -1,23 +1,33 @@
 # Installation
 
 Download, install and run tefnut
+
+1. Install requirements
+```bash
+#Make sure you have python >3.8 (I suggest using pyenv to configure this)
+
+# Install poetry
+curl -sSL https://install.python-poetry.org | python3 -
+```
+
+2. Install tefnut
 ```bash
 git clone git@github.com:marcolivierarsenault/tefnut.git
 
 cd tefnut
 
 # install dependencies
-pip3 install -r requirements.txt
+poetry install
 ```
 
-Configure config file [Configuration](#Configuration)
+3. Configure config file [Configuration](#Configuration)
 
 ```bash
 # run program 
-python3 tefnut.py
+poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
 
 # run the script even if logout of ssh
-nohup python tefnut.py &
+nohup poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app &
 ```
 
 # Configuration 
@@ -89,23 +99,26 @@ apikey = "alsjdkasjdaskdjakdndadASKDJIADasdjasde"
 
 ### 3) Configure Ecobee PIN
 
-The first time you will run the application, IT WILL CRASH, and it is 100% normal.  This allows us to grab the Ecobee PIN so you can configure it in your account. 
+The first time you will run the application, It will start and output your PIN, but it wont be working, this is normal.  This allows us to grab the Ecobee PIN so you can configure it in your account. 
 
 Run the app
 ```bash
-python3 tefnut.py
-
-tefnut git:(main) python3 tefnut.py
-2022-11-11 19:57:51,653 -    logging -  INFO - Enabling Loki
-2022-11-11 19:57:51,653 -    logging -  INFO - Loki configured
-2022-11-11 19:57:52,287 -     ecobee - WARNING - Please go congigure your PIN if not done: JHSN-NKTQ
-2022-11-11 19:57:52,873 -    control - ERROR - Failed to load Ecobee, Please validate PIN JHSN-NKTQ
-2022-11-11 19:57:52,883 -    control - CRITICAL - control main loop exception
-Traceback (most recent call last):
-  File "/Users/marcolivier/src/github/tefnut/tefnut/control/control.py", line 81, in control_loop
-    current_values['humidity'] = ecobee.get_humidity()
-UnboundLocalError: local variable 'ecobee' referenced before assignment
-2022-11-11 19:57:52,893 -    control -  INFO - control main loop finish
+(tefnut-py3.11) ➜  tefnut git:(poetry) poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app                                     
+[2022-12-28 08:20:00 -0500] [86712] [INFO] Starting gunicorn 20.1.0
+[2022-12-28 08:20:00 -0500] [86712] [INFO] Listening at: http://0.0.0.0:5000 (86712)
+[2022-12-28 08:20:00 -0500] [86712] [INFO] Using worker: gthread
+[2022-12-28 08:20:00 -0500] [86719] [INFO] Booting worker with pid: 86719
+===========Starting up Tefnut=============
+2022-12-28 08:20:01,539 -    logging -  INFO - Enabling Loki
+2022-12-28 08:20:01,540 -    logging -  INFO - Loki configured
+2022-12-28 08:20:01,568 -    logging -  INFO - Enabling Loki
+2022-12-28 08:20:01,569 -    logging -  INFO - Loki configured
+2022-12-28 08:20:01,593 - webservice -  INFO - Application loaded
+2022-12-28 08:20:01,604 - webservice -  INFO - Tefnut version: v0.4.0
+2022-12-28 08:20:01,640 - webservice -  INFO - Starting code on git sha: cd4ff8641db08f76ca208eedc7b3c819239660fb
+2022-12-28 08:20:01,650 -    control -  INFO - starting ecobee device
+2022-12-28 08:20:02,322 -     ecobee - WARNING - Please go congigure your PIN if not done: JHSN-NKTQ
+2022-12-28 08:20:03,030 -     ecobee - WARNING - Please go congigure your PIN if not done: JHSN-NKTQ
 ```
 This give us our Ecobee PIN, in this case **JHSN-NKTQ** 
 Now go back on Ecobee website, Open the `My App` section
@@ -119,19 +132,23 @@ Now go back on Ecobee website, Open the `My App` section
 Now if we run Tefnut, it successfuly connect to Ecobee
 
 ```bash
-python3 tefnut.py
-
-➜  tefnut git:(main) ✗ python3 tefnut.py
-2022-11-11 20:03:08,984 -    logging - DEBUG - setting logger
-2022-11-11 20:03:08,984 -    logging -  INFO - Enabling Loki
-2022-11-11 20:03:08,985 -    logging -  INFO - Loki configured
-2022-11-11 20:03:09,013 -    logging - DEBUG - Logging configured
-2022-11-11 20:03:09,020 -     tefnut - DEBUG - Starting control loop
-2022-11-11 20:03:09,027 -    control - DEBUG - starting ecobee device
-2022-11-11 20:03:09,039 -    control - DEBUG - Ecobee device started
-2022-11-11 20:03:09,048 -    control - DEBUG - starting a control loop
-2022-11-11 20:03:09,383 -    control - DEBUG - humidity: 51
-2022-11-11 20:03:09,390 -    control -  INFO - Capturing temp
+(tefnut-py3.11) ➜  tefnut git:(poetry) poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
+[2022-12-28 08:22:10 -0500] [86835] [INFO] Starting gunicorn 20.1.0
+[2022-12-28 08:22:10 -0500] [86835] [INFO] Listening at: http://0.0.0.0:5000 (86835)
+[2022-12-28 08:22:10 -0500] [86835] [INFO] Using worker: gthread
+[2022-12-28 08:22:10 -0500] [86838] [INFO] Booting worker with pid: 86838
+===========Starting up Tefnut=============
+2022-12-28 08:22:11,173 -    logging -  INFO - Enabling Loki
+2022-12-28 08:22:11,174 -    logging -  INFO - Loki configured
+2022-12-28 08:22:11,201 -    logging -  INFO - Enabling Loki
+2022-12-28 08:22:11,202 -    logging -  INFO - Loki configured
+2022-12-28 08:22:11,217 - webservice -  INFO - Application loaded
+2022-12-28 08:22:11,227 - webservice -  INFO - Tefnut version: v0.4.0
+2022-12-28 08:22:11,263 - webservice -  INFO - Starting code on git sha: cd4ff8641db08f76ca208eedc7b3c819239660fb
+2022-12-28 08:22:11,273 -    control -  INFO - starting ecobee device
+2022-12-28 08:22:11,838 -    control -  INFO - Ecobee device started
+2022-12-28 08:22:11,848 -    control -  INFO - Capturing humidity
+2022-12-28 08:22:12,058 -    control -  INFO - Capturing temp
 ```
 
 This will create a `pyecobee_db` file to store Ecobee credentials. Do not modify this file
