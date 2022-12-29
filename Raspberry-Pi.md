@@ -30,13 +30,16 @@ sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get install pip3 git python3 
 
+# Install poetry
+curl -sSL https://install.python-poetry.org | python3 -
+
 # get the code
 git clone git@github.com:marcolivierarsenault/tefnut.git
 
 cd tefnut
 
 # install dependencies
-pip3 install -r requirements.txt
+poetry install
 
 # copy configs 
 cp _template.settings.toml settings.toml
@@ -45,10 +48,10 @@ Configure config file [Configuration](https://github.com/marcolivierarsenault/te
 
 ```bash
 # run program 
-python3 tefnut.py
+poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
 
 # run the script even if logout of ssh
-nohup python tefnut.py &
+nohup poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app &
 ```
 
 ## Run as a Service
@@ -62,10 +65,11 @@ Description=Tefnut
 After=multi-user.target
 
 [Service]
-WorkingDirectory=/home/pi/tefnut
-ExecStart=/usr/bin/python3 /home/pi/tefnut/tefnut.py
-User=pi
+WorkingDirectory=/home/marco/tefnut
+ExecStart=/home/marco/.local/bin/poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
+User=marco
 KillSignal=SIGINT
+
 
 Restart=always
 RestartSec=300
