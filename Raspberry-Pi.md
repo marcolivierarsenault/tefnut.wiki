@@ -30,8 +30,8 @@ sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get install pip3 git python3 
 
-# Install poetry
-curl -sSL https://install.python-poetry.org | python3 -
+# Install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # get the code
 git clone git@github.com:marcolivierarsenault/tefnut.git
@@ -39,7 +39,7 @@ git clone git@github.com:marcolivierarsenault/tefnut.git
 cd tefnut
 
 # install dependencies
-poetry install
+uv sync
 
 # copy configs 
 cp _template.settings.toml settings.toml
@@ -48,10 +48,10 @@ Configure config file [Configuration](https://github.com/marcolivierarsenault/te
 
 ```bash
 # run program 
-poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
+uv run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
 
 # run the script even if logout of ssh
-nohup poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app &
+nohup uv run gunicorn --threads=2  -b 0.0.0.0:5000 main:app &
 ```
 
 ## Run as a Service
@@ -66,7 +66,7 @@ After=multi-user.target
 
 [Service]
 WorkingDirectory=/home/marco/tefnut
-ExecStart=/home/marco/.local/bin/poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
+ExecStart=/home/marco/.local/bin/uv run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
 User=marco
 KillSignal=SIGINT
 

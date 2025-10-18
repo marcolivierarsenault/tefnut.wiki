@@ -6,8 +6,8 @@ Download, install and run tefnut
 ```bash
 #Make sure you have python >3.8 (I suggest using pyenv to configure this)
 
-# Install poetry
-curl -sSL https://install.python-poetry.org | python3 -
+# Install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 2. Install tefnut
@@ -17,17 +17,17 @@ git clone git@github.com:marcolivierarsenault/tefnut.git
 cd tefnut
 
 # install dependencies
-poetry install
+uv sync
 ```
 
 3. Configure config file [Configuration](#Configuration)
 
 ```bash
 # run program 
-poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
+uv run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
 
 # run the script even if logout of ssh
-nohup poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app &
+nohup uv run gunicorn --threads=2  -b 0.0.0.0:5000 main:app &
 ```
 
 # Configuration 
@@ -103,7 +103,7 @@ The first time you will run the application, It will start and output your PIN, 
 
 Run the app
 ```bash
-(tefnut-py3.11) ➜  tefnut git:(poetry) poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app                                     
+(tefnut-py3.11) ➜  tefnut git:(main) uv run gunicorn --threads=2  -b 0.0.0.0:5000 main:app                                     
 [2022-12-28 08:20:00 -0500] [86712] [INFO] Starting gunicorn 20.1.0
 [2022-12-28 08:20:00 -0500] [86712] [INFO] Listening at: http://0.0.0.0:5000 (86712)
 [2022-12-28 08:20:00 -0500] [86712] [INFO] Using worker: gthread
@@ -132,7 +132,7 @@ Now go back on Ecobee website, Open the `My App` section
 Now if we run Tefnut, it successfuly connect to Ecobee
 
 ```bash
-(tefnut-py3.11) ➜  tefnut git:(poetry) poetry run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
+(tefnut-py3.11) ➜  tefnut git:(main) uv run gunicorn --threads=2  -b 0.0.0.0:5000 main:app
 [2022-12-28 08:22:10 -0500] [86835] [INFO] Starting gunicorn 20.1.0
 [2022-12-28 08:22:10 -0500] [86835] [INFO] Listening at: http://0.0.0.0:5000 (86835)
 [2022-12-28 08:22:10 -0500] [86835] [INFO] Using worker: gthread
